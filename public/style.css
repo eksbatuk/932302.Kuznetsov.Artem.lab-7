@@ -1,0 +1,372 @@
+/* Переменные для цветов и шрифтов */
+:root {
+    --main-color: #0047ab;     /* синий */
+    --accent-color: #00008b;   /* тёмно-синий */
+    --bg-color: #f0f8ff;
+    --white: #ffffff;
+    --text-color: #1a1a4d;
+    --visited-color: #4b0082;
+    --main-font: Arial, sans-serif;
+    --title-font: "Times New Roman", serif;
+    --surface-color: #ffffff;  /* фон блоков */
+    --heading-color: #00008b;
+    --link-color: #0047ab;
+    --border-color: #0047ab;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--main-font);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: var(--title-font);
+    color: var(--heading-color);
+}
+
+header, footer {
+    background-color: var(--main-color);
+    text-align: center;
+}
+
+header h1, header h2 {
+    margin: 0;
+    color: var(--white);
+}
+
+footer {
+    padding: 10px;
+    color: var(--white);
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+}
+
+.about {
+    flex: 3;
+    min-width: 0;
+}
+
+aside {
+    flex: 1;
+    min-width: 220px;
+    align-self: flex-start;
+    padding: 15px;
+    background-color: var(--surface-color);
+    border: 2px solid var(--border-color);
+}
+
+.intro {
+    text-align: center;
+}
+
+.avatar {
+    border: 2px solid var(--border-color);
+    object-fit: cover;
+}
+
+/* static: обычное положение в потоке */
+section {
+    position: static;
+    margin-bottom: 30px;
+}
+
+/* relative: контейнер сетки карточек */
+.skills {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 0;
+    list-style: none;
+}
+
+.card {
+    position: relative;
+    padding: 35px 15px;
+    background-color: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 139, 0.25);
+}
+
+.card:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 6px rgba(0, 0, 139, 0.6);
+}
+
+/* absolute: значок в правом верхнем углу карточки */
+.badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 2px 6px;
+    background-color: var(--accent-color);
+    color: var(--white);
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+a {
+    color: var(--link-color);
+}
+
+a:visited {
+    color: var(--visited-color);
+}
+
+a:hover {
+    color: var(--heading-color);
+    text-decoration: none;
+}
+
+a:active {
+    font-weight: bold;
+}
+
+a:focus {
+    outline: 2px solid var(--heading-color);
+}
+
+.feedback {
+    padding: 0 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+}
+
+input, textarea {
+    font-family: var(--main-font);
+    font-size: 16px;
+}
+
+input[type="text"], input[type="email"], textarea {
+    border: 2px solid var(--border-color);
+    outline: none;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+input[type="text"], textarea {
+    padding: 8px;
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: var(--heading-color);
+    box-shadow: 0 0 5px var(--main-color);
+}
+
+input[type="email"]:focus {
+    box-shadow: 0 0 5px var(--main-color);
+}
+
+input[type="button"] {
+    padding: 10px;
+    background-color: var(--main-color);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+}
+
+input[type="button"]:hover {
+    background-color: var(--accent-color);
+}
+
+input[type="button"]:active {
+    transform: scale(0.98);
+}
+
+input[type="button"]:focus {
+    outline: 3px solid var(--heading-color);
+    outline-offset: 2px;
+}
+
+/* Flexbox: навигационное меню */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a, .menu a:visited {
+    display: block;
+    padding: 8px 16px;
+    color: var(--white);
+    text-decoration: none;
+    border: 1px solid var(--white);
+}
+
+.menu a:hover {
+    background-color: var(--accent-color);
+}
+
+.menu a:focus {
+    outline: 3px solid var(--white);
+}
+
+#projects {
+    padding: 0 20px;
+}
+
+/* Flexbox: карточки проектов, на десктопе 3 в ряд */
+.projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.project {
+    position: relative;
+    display: flex;              /* иконка слева, текст справа */
+    align-items: flex-start;
+    gap: 12px;
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: 0;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--main-color), #6fa8ff);
+    border-radius: 8px;
+    color: var(--white);
+}
+
+/* тёмный оверлей под текстом */
+.project::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 40, 0.65);
+    border-radius: 8px;
+}
+
+.icon, .project-text {
+    position: relative;         /* выше оверлея */
+}
+
+.icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    line-height: 48px;
+    text-align: center;
+    font-size: 26px;
+    border: 2px solid var(--white);
+    border-radius: 8px;
+}
+
+.project-text {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.project h3 {
+    margin: 0;
+    color: var(--white);
+}
+
+/* Планшеты: 2 колонки */
+@media (max-width: 1024px) {
+    .project {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+}
+
+/* Мобильные: 1 колонка */
+@media (max-width: 600px) {
+    .about, aside {
+        flex: 0 0 100%;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .project {
+        flex-basis: 100%;
+    }
+}
+
+/* Светлая тема задана в :root, тёмная переопределяет переменные */
+body.theme-dark {
+    --main-color: #003580;
+    --bg-color: #0b1026;
+    --text-color: #e8ecff;
+    --visited-color: #c9a6ff;
+    --surface-color: #162044;
+    --heading-color: #9cc2ff;
+    --link-color: #8ab4ff;
+    --border-color: #5c8ee6;
+}
+
+/* Кнопки управления */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.control, .more-btn {
+    padding: 8px 14px;
+    font-family: var(--main-font);
+    font-size: 16px;
+    background-color: var(--surface-color);
+    color: var(--heading-color);
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+header .control {
+    margin-top: 10px;
+}
+
+.control:hover, .more-btn:hover {
+    text-decoration: underline;
+}
+
+.control:focus, .more-btn:focus {
+    outline: 3px solid #ffd700;
+}
+
+.details img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-top: 8px;
+    border: 1px solid var(--white);
+}
+
+.hidden {
+    display: none !important;
+}
+
+body.theme-dark ::placeholder {
+    color: #b8c2e8;
+}

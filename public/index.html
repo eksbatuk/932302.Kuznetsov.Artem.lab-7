@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>О себе</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        /* Внутренний стиль: поле Email */
+        input[type="email"] {
+            padding: 14px;
+            border-radius: 10px;
+        }
+        input[type="email"]:focus {
+            border-color: var(--heading-color);
+        }
+    </style>
+</head>
+<body class="theme-light">
+
+    <header style="padding: 20px;">
+        <h1>О себе</h1>
+        <h2>Кузнецов Артём</h2>
+        <nav>
+            <ul class="menu">
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="control" id="theme-btn">Тёмная тема</button>
+    </header>
+
+    <main>
+    <div class="content">
+        <div class="about" id="about">
+            <div class="intro">
+                <img class="avatar" src="img1.jpg" alt="Фото Артёма Кузнецова" width="200" height="200">
+                <p>Здравствуйте. Меня зовут Артём, я студент-разработчик. На этой странице представлена краткая информация обо мне.</p>
+            </div>
+
+            <section id="skills">
+                <h2>Навыки</h2>
+                <ul class="skills">
+                    <li class="card">C++</li>
+                    <li class="card">C# <span class="badge">Top skill</span></li>
+                    <li class="card">PostgreSQL</li>
+                    <li class="card">Unity</li>
+                </ul>
+            </section>
+        </div>
+
+        <aside>
+            <h3>Любимые инструменты</h3>
+            <ul>
+                <li><a href="https://code.visualstudio.com" target="_blank">VScode</a></li>
+                <li><a href="https://visualstudio.microsoft.com" target="_blank">Visual Studio</a></li>
+                <li><a href="https://git-scm.com" target="_blank">Git</a></li>
+            </ul>
+        </aside>
+    </div>
+
+            <section id="projects">
+                <h2>Проекты</h2>
+                <div class="controls">
+                    <button type="button" class="control" id="add-btn">Добавить проект</button>
+                    <button type="button" class="control" id="remove-btn">Удалить последний</button>
+                    <button type="button" class="control" id="toggle-btn">Свернуть проекты</button>
+                </div>
+                <div class="projects"></div>
+            </section>
+    </main>
+
+    <section class="feedback" id="contacts">
+        <h2>Обратная связь</h2>
+        <form>
+            <input type="text" name="username" placeholder="Введите имя">
+            <input type="email" name="email" placeholder="Введите email">
+            <textarea name="message" placeholder="Напишите сообщение" rows="6"></textarea>
+            <input type="button" value="Отправить">
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Кузнецов Артём</p>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>

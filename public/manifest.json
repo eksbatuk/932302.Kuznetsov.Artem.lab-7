@@ -1,0 +1,12 @@
+{
+    "name": "О себе — Кузнецов Артём",
+    "short_name": "О себе",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f0f8ff",
+    "theme_color": "#0047ab",
+    "icons": [
+        { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}
